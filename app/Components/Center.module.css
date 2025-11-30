@@ -1,0 +1,226 @@
+/* Center.module.css - scoped for CSS Modules */
+
+/* Container: full-screen center */
+.container {
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: var(--bg);
+  padding: 24px;
+  box-sizing: border-box;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+}
+
+/* Card */
+.box {
+  background: linear-gradient(180deg, rgba(var(--text-rgb), 0.03), rgba(var(--text-rgb), 0.02));
+  padding: 28px;
+  width: 100%;
+  max-width: 460px;
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(var(--text-rgb), 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  transition: transform 180ms ease, box-shadow 180ms ease;
+  will-change: transform;
+}
+
+.box:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 40px rgba(var(--text-rgb), 0.10);
+}
+
+/* Title */
+.title {
+  margin: 0;
+  text-align: center;
+  font-size: 22px;
+  font-weight: 650;
+  color: var(--text);
+  letter-spacing: 0.2px;
+}
+
+/* Subtitle / description */
+.pp {
+  margin: 0;
+  text-align: center;
+  font-size: 13px;
+  opacity: 0.78;
+  color: var(--text);
+}
+
+/* Main content area */
+.insidebox {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* Row containers (from / to) */
+.frombox,
+.tobox {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+/* Scope inputs & selects under .box to satisfy CSS Modules purity */
+.box select,
+.box input {
+  flex: 1;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid rgba(var(--text-rgb), 0.12);
+  background: var(--bg);
+  color: var(--text);
+  font-size: 14px;
+  outline: none;
+  transition: box-shadow 160ms ease, border-color 160ms ease, transform 120ms ease;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+}
+
+/* Make selects slightly narrower so amounts are comfortable on small screens */
+.box select {
+  max-width: 140px;
+  text-align-last: center; /* keep selected code centered in some browsers */
+}
+
+/* Readonly 'to' input looks slightly different */
+.box input[readonly] {
+  opacity: 0.95;
+  cursor: default;
+}
+
+/* Focus states for accessibility */
+.box select:focus,
+.box input:focus {
+  border-color: rgba(var(--text-rgb), 0.32);
+  box-shadow: 0 6px 18px rgba(var(--text-rgb), 0.06);
+  transform: translateY(-1px);
+}
+
+/* Buttons wrapper */
+.centerbutton {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin-top: 4px;
+}
+
+/* Primary and secondary buttons (scoped) */
+.btn,
+.btnreset,
+.swap {
+  flex: 1;
+  padding: 12px 14px;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  border: 0;
+  transition: transform 120ms ease, box-shadow 120ms ease, opacity 120ms ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  user-select: none;
+}
+
+/* Convert (primary) */
+.btn {
+  background: linear-gradient(180deg, #3b82f6, #2563eb);
+  color: #fff;
+  box-shadow: 0 6px 18px rgba(37, 99, 235, 0.18);
+}
+
+.btn:hover { transform: translateY(-3px); }
+.btn:active { transform: translateY(0); opacity: 0.95; }
+
+/* Reset (ghost) */
+.btnreset {
+  background: transparent;
+  border: 1px solid rgba(var(--text-rgb), 0.10);
+  color: var(--text);
+  box-shadow: none;
+}
+
+.btnreset:hover {
+  background: rgba(var(--text-rgb), 0.03);
+  transform: translateY(-2px);
+}
+
+/* Swap small button (use this between from/to in layout if desired) */
+.swap {
+  flex: 0 0 44px;
+  padding: 10px;
+  border-radius: 10px;
+  background: rgba(var(--text-rgb), 0.06);
+  color: var(--text);
+  font-weight: 700;
+  display: inline-grid;
+  place-items: center;
+}
+
+.swap:hover {
+  background: rgba(var(--text-rgb), 0.10);
+  transform: rotate(90deg);
+}
+
+/* Loading text */
+.ifloadingt {
+  font-size: 18px;
+  color: var(--text);
+  text-align: center;
+  opacity: 0.9;
+}
+
+/* Error / message (matches your Messages component usage) */
+.messages {
+  background: #ffecec;
+  color: #8a1f1f;
+  padding: 10px 12px;
+  border-radius: 10px;
+  font-weight: 600;
+  text-align: center;
+  box-shadow: 0 6px 18px rgba(var(--text-rgb), 0.04);
+  animation: pop 320ms ease;
+}
+
+/* Pop animation */
+@keyframes pop {
+  from { transform: translateY(-8px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+/* Responsive: stack controls on narrow screens, reduce widths */
+@media (max-width: 520px) {
+  .box { padding: 18px; max-width: 420px; }
+  .frombox,
+  .tobox { flex-direction: column; align-items: stretch; gap: 8px; }
+  .box select { max-width: 100%; width: 100%; }
+  .centerbutton { flex-direction: column; }
+  .swap { transform: none; }
+}
+
+/* Respect reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  .box, .btn, .btnreset, .swap { transition: none; animation: none; transform: none; }
+  .box:hover { transform: none; box-shadow: 0 10px 30px rgba(var(--text-rgb), 0.08); }
+}
+
+/* Utility small text (if needed) */
+.small {
+  font-size: 12px;
+  opacity: 0.75;
+  text-align: center;
+}
+
+/* Accessibility: larger clickable area for small devices */
+@media (hover: none) and (pointer: coarse) {
+  .btn, .btnreset, .swap { padding: 14px; font-size: 16px; }
+}
